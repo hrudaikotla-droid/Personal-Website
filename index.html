@@ -33,141 +33,39 @@
       min-height: 100vh;
     }
 
+    /* ===== SIDEBAR ===== */
     nav.sidebar {
-      width: clamp(160px, 20vw, 220px);
+      width: clamp(190px, 21vw, 240px);
       flex-shrink: 0;
-      background: var(--dark);
+      background: linear-gradient(180deg, var(--dark) 0%, #341F0D 100%);
+      border-right: 3px solid var(--accent);
       position: sticky;
       top: 0;
       height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
-      padding: 3.5rem 1.75rem;
+      gap: 0.4rem;
+      padding: 3rem 1.25rem;
+    }
+
+    .sidebar-title {
+      font: 700 0.7rem 'Helvetica Neue', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--light);
+      opacity: 0.7;
+      padding: 0 0.85rem 0.9rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(234, 210, 172, 0.2);
     }
 
     nav.sidebar a {
       color: var(--bg);
       text-decoration: none;
-      font: 0.85rem 'Helvetica Neue', sans-serif;
+      font: 500 0.82rem 'Helvetica Neue', Arial, sans-serif;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-    }
-
-    nav.sidebar a:hover {
-      color: var(--accent);
-    }
-
-    main {
-      flex: 1;
-      min-width: 0;
-      padding: 3rem clamp(1.5rem, 5vw, 4rem);
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 3rem;
-    }
-
-    header h1 {
-      font-size: clamp(2rem, 4vw, 2.6rem);
-      margin-bottom: 0.5rem;
-    }
-
-    header p {
-      color: var(--med);
-      font-style: italic;
-      font-size: 1.1rem;
-      max-width: 550px;
-    }
-
-    .section-label {
-      font: 0.8rem 'Helvetica Neue', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-      margin: 3rem 0 1.5rem;
-    }
-
-    .section-label:first-of-type {
-      margin-top: 0;
-    }
-
-    .card {
-      margin-bottom: 2.5rem;
-    }
-
-    .card h2 {
-      font-size: 1.7rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .card p {
-      color: var(--med);
-      margin-bottom: 1.1rem;
-    }
-  </style>
-</head>
-<body>
-
-  <nav class="sidebar">
-    <a href="#articles">Articles</a>
-    <a href="#stories">Short Excerpts</a>
-    <a href="#practice">Daily Game</a>
-  </nav>
-
-  <main>
-    <div class="container">
-      <header>
-        <h1>Increasing Attention Span</h1>
-        <p>Articles and short stories that are designed to help you rebuild your focus.</p>
-      </header>
-
-      <div id="articles" class="section-label">Articles</div>
-
-      <article class="card">
-        <h2>The 5-Page Rule</h2>
-        <p>Attention works like a muscle that gets weaker when it is only fed ten-second clips. Starting with just five uninterrupted pages of long-form writing each afternoon stretches your focus span without causing burnout.</p>
-        <p>The hardest part of reading is usually the first three minutes of restlessness. Your brain is used to constant scrolling, so staying on one idea feels slow at first. Once you push past page two, your focus settles in and reading gets a lot easier.</p>
-      </article>
-
-      <article class="card">
-        <h2>The Cost of Context Switching</h2>
-        <p>Every time you glance at a notification while studying or reading, you lose more than the few seconds it takes to check your phone. Part of your mind stays stuck on the message even after you look back at your work.</p>
-        <p>Because your brain has to reload your previous train of thought from scratch, constant checking cuts comprehension way down. Putting your phone in another room for twenty-five minutes makes it much easier to actually absorb what you read.</p>
-      </article>
-
-      <article class="card">
-        <h2>Relearning Deep Reading</h2>
-        <p>Spending hours scanning feeds and headlines trains your eyes to skim only the first few words of each line. That works fine for checking messages, but it makes it hard to sit through longer essays or books.</p>
-        <p>Slowing down enough to read every sentence completely helps rebuild that habit. Even ten minutes of unhurried reading a day starts retraining your brain to stay with a topic from beginning to end.</p>
-      </article>
-
-      <div id="stories" class="section-label">Short Excerpts</div>
-
-      <article class="card">
-        <h2>The Early Train</h2>
-        <p>At six in the morning the station platform was nearly empty, with only the hum of the overhead lights and the distant rattle of a freight car down the tracks. Maya folded her ticket once, slid it into her coat pocket, and watched the mist lift off the rails.</p>
-        <p>She had left her earbuds at home by mistake, and for the first five minutes she kept reaching for her pocket out of habit. By the time the commuter train rounded the bend, she realized she had noticed the cold air, the rhythm of footsteps on concrete, and the pale orange line spreading behind the trees.</p>
-      </article>
-
-      <article class="card">
-        <h2>The Old Clock Shop</h2>
-        <p>Inside the small corner shop, dozens of wall clocks ticked slightly out of sync, creating a steady rain-like sound across the wooden shelves. The owner sat behind a scarred desk with a brass gear pinched between tweezers, moving with no hurry at all.</p>
-        <p>When a customer asked how long a repair took, he set the tool down and smiled. Rushing a mechanism only meant taking it apart again the next day, so he gave every piece the exact attention it needed the first time.</p>
-      </article>
-
-      <article class="card">
-        <h2>On Boredom and Stillness</h2>
-        <p>Most waiting rooms, bus rides, and checkout lines used to come with a few minutes of boredom, and now almost none of them do. Yet quiet, empty moments are often when your mind finally connects ideas and works through problems on its own.</p>
-        <p>Sitting for five minutes with no screen and no music can feel uncomfortable at first, but once the urge to grab your phone passes, your thoughts slow down and become much clearer.</p>
-      </article>
-    </div>
-  </main>
-
-</body>
-</html>
+      letter-spacing: 1.6px;
+      padding: 0.7rem 0.85rem;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: color 0.2s ease, background 0.2
