@@ -33,252 +33,27 @@
       min-height: 100vh;
     }
 
-    /* ===== SIDEBAR ===== */
     nav.sidebar {
-      width: clamp(190px, 21vw, 240px);
+      width: clamp(190px, 22vw, 240px);
       flex-shrink: 0;
-      background: linear-gradient(180deg, var(--dark) 0%, #341F0D 100%);
-      border-right: 3px solid var(--accent);
+      background: var(--dark);
       position: sticky;
       top: 0;
       height: 100vh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-      padding: 3rem 1.25rem;
+      gap: 1.75rem;
+      padding: 3.5rem 1.75rem;
     }
 
-    .sidebar-title {
-      font: 700 0.7rem 'Helvetica Neue', Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: var(--light);
-      opacity: 0.7;
-      padding: 0 0.85rem 0.9rem;
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(234, 210, 172, 0.2);
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
-    nav.sidebar a {
+    nav.sidebar a.nav-heading {
       color: var(--bg);
       text-decoration: none;
-      font: 500 0.82rem 'Helvetica Neue', Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      padding: 0.7rem 0.85rem;
-      border-radius: 6px;
-      border-left: 2px solid transparent;
-      transition: color 0.2s ease, background 0.2s ease,
-                  border-color 0.2s ease, padding-left 0.2s ease;
-    }
-
-    nav.sidebar a:hover {
-      color: var(--light);
-      background: rgba(234, 210, 172, 0.1);
-      border-left-color: var(--accent);
-      padding-left: 1.15rem;
-    }
-
-    /* ===== MAIN LAYOUT ===== */
-    main {
-      flex: 1;
-      min-width: 0;
-      padding: 3.5rem clamp(1.5rem, 5vw, 4rem);
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* ===== HEADER & MAIN SUBTITLE ===== */
-    header {
-      margin-bottom: 3.25rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--light);
-    }
-
-    header h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: normal;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    header p {
-      color: var(--med);
-      font-style: italic;
-      font-size: 1.12rem;
-      line-height: 1.6;
-      max-width: 560px;
-      padding-left: 1rem;
-      border-left: 3px solid var(--accent);
-    }
-
-    /* ===== SECTION SUBTITLES ===== */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font: 700 0.78rem 'Helvetica Neue', Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: var(--accent);
-      margin: 3.5rem 0 2rem;
-      scroll-margin-top: 2.5rem;
-    }
-
-    .section-label::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .section-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--light) 0%, transparent 100%);
-    }
-
-    .section-label:first-of-type {
-      margin-top: 0;
-    }
-
-    /* ===== ARTICLE CARDS & SUBHEADINGS ===== */
-    .card {
-      margin-bottom: 2.75rem;
-    }
-
-    .card h2 {
-      font-size: 1.65rem;
-      font-weight: normal;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      color: var(--dark);
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid rgba(234, 210, 172, 0.7);
-      position: relative;
-    }
-
-    .card h2::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      width: 44px;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    .card p {
-      color: var(--med);
-      margin-bottom: 1.1rem;
-    }
-
-    /* ===== MOBILE RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-
-      nav.sidebar {
-        width: 100%;
-        height: auto;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.85rem 1.25rem;
-        border-right: none;
-        border-bottom: 2px solid var(--accent);
-        overflow-x: auto;
-        z-index: 10;
-      }
-
-      .sidebar-title {
-        display: none;
-      }
-
-      nav.sidebar a {
-        white-space: nowrap;
-        padding: 0.45rem 0.75rem;
-        border-left: none;
-        border-bottom: 2px solid transparent;
-      }
-
-      nav.sidebar a:hover {
-        padding-left: 0.75rem;
-        border-bottom-color: var(--accent);
-      }
-
-      .section-label {
-        scroll-margin-top: 4.5rem;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <nav class="sidebar">
-    <div class="sidebar-title">Contents</div>
-    <a href="#articles">Articles</a>
-    <a href="#stories">Short Excerpts</a>
-    <a href="#practice">Daily Game</a>
-  </nav>
-
-  <main>
-    <div class="container">
-      <header>
-        <h1>Increasing Attention Span</h1>
-        <p>Articles and short stories that are designed to help you rebuild your focus.</p>
-      </header>
-
-      <div id="articles" class="section-label">Articles</div>
-
-      <article class="card">
-        <h2>The 5-Page Rule</h2>
-        <p>Attention works like a muscle that gets weaker when it is only fed ten-second clips. Starting with just five uninterrupted pages of long-form writing each afternoon stretches your focus span without causing burnout.</p>
-        <p>The hardest part of reading is usually the first three minutes of restlessness. Your brain is used to constant scrolling, so staying on one idea feels slow at first. Once you push past page two, your focus settles in and reading gets a lot easier.</p>
-      </article>
-
-      <article class="card">
-        <h2>The Cost of Context Switching</h2>
-        <p>Every time you glance at a notification while studying or reading, you lose more than the few seconds it takes to check your phone. Part of your mind stays stuck on the message even after you look back at your work.</p>
-        <p>Because your brain has to reload your previous train of thought from scratch, constant checking cuts comprehension way down. Putting your phone in another room for twenty-five minutes makes it much easier to actually absorb what you read.</p>
-      </article>
-
-      <article class="card">
-        <h2>Relearning Deep Reading</h2>
-        <p>Spending hours scanning feeds and headlines trains your eyes to skim only the first few words of each line. That works fine for checking messages, but it makes it hard to sit through longer essays or books.</p>
-        <p>Slowing down enough to read every sentence completely helps rebuild that habit. Even ten minutes of unhurried reading a day starts retraining your brain to stay with a topic from beginning to end.</p>
-      </article>
-
-      <div id="stories" class="section-label">Short Excerpts</div>
-
-      <article class="card">
-        <h2>The Early Train</h2>
-        <p>At six in the morning the station platform was nearly empty, with only the hum of the overhead lights and the distant rattle of a freight car down the tracks. Maya folded her ticket once, slid it into her coat pocket, and watched the mist lift off the rails.</p>
-        <p>She had left her earbuds at home by mistake, and for the first five minutes she kept reaching for her pocket out of habit. By the time the commuter train rounded the bend, she realized she had noticed the cold air, the rhythm of footsteps on concrete, and the pale orange line spreading behind the trees.</p>
-      </article>
-
-      <article class="card">
-        <h2>The Old Clock Shop</h2>
-        <p>Inside the small corner shop, dozens of wall clocks ticked slightly out of sync, creating a steady rain-like sound across the wooden shelves. The owner sat behind a scarred desk with a brass gear pinched between tweezers, moving with no hurry at all.</p>
-        <p>When a customer asked how long a repair took, he set the tool down and smiled. Rushing a mechanism only meant taking it apart again the next day, so he gave every piece the exact attention it needed the first time.</p>
-      </article>
-
-      <article class="card">
-        <h2>On Boredom and Stillness</h2>
-        <p>Most waiting rooms, bus rides, and checkout lines used to come with a few minutes of boredom, and now almost none of them do. Yet quiet, empty moments are often when your mind finally connects ideas and works through problems on its own.</p>
-        <p>Sitting for five minutes with no screen and no music can feel uncomfortable at first, but once the urge to grab your phone passes, your thoughts slow down and become much clearer.</p>
-      </article>
-    </div>
-  </main>
-
-</body>
-</html>
+      font: 0.85rem 'Helvetica Neue
